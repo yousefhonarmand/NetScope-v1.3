@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NetScope</title>
+
+    <!--
+      NetScope — popup.html
+      Author: Yousef Honarmand
+      License: MIT
+    -->
+
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div id="main-mode" class="mode" style="opacity: 1">
+      <div class="container" id="user-container">
+        <h3>
+          Your Connection
+          <span id="compare-btn" class="mode-btn" style="float: right"
+            >Compare Mode</span
+          >
+        </h3>
+        <p><strong>My IPv4:</strong> <span id="user-ipv4">Loading...</span></p>
+        <p><strong>My IPv6:</strong> <span id="user-ipv6">Loading...</span></p>
+        <p><strong>ISP:</strong> <span id="user-isp">Loading...</span></p>
+        <p>
+          <strong>Country:</strong> <span id="user-country">Loading...</span>
+          <img id="user-flag" class="flag" />
+        </p>
+        <p>
+          <strong>City & Region:</strong>
+          <span id="user-city-region">Loading...</span>
+        </p>
+        <p>
+          <strong>Latency:</strong> <span id="user-latency">Loading...</span> ms
+          🚀
+        </p>
+      </div>
+
+      <div class="container" id="dest-container">
+        <h3>Destination</h3>
+        <p>
+          <strong>Destination IP:</strong> <span id="dest-ip">Loading...</span>
+        </p>
+        <p>
+          <strong>Destination IPv6:</strong>
+          <span id="dest-ipv6">Loading...</span>
+        </p>
+        <p>
+          <strong>Destination Owner:</strong>
+          <a id="dest-owner" href="#" target="_blank" class="link"
+            >Loading...</a
+          >
+        </p>
+        <p>
+          <strong>Country:</strong> <span id="dest-country">Loading...</span>
+          <img id="dest-flag" class="flag" />
+        </p>
+        <p>
+          <strong>City & Region:</strong>
+          <span id="dest-city-region">Loading...</span>
+        </p>
+        <p>
+          <strong>Latency:</strong> <span id="dest-latency">Loading...</span> ms
+          🚀
+        </p>
+        <p>
+          <strong>CDN / Cloudflare:</strong>
+          <span id="dest-cdn">Loading...</span>
+        </p>
+      </div>
+    </div>
+
+    <div id="compare-mode" class="mode" style="display: none; opacity: 0">
+      <div class="site-column">
+        <div class="container" id="site1-container">
+          <h3>Site 1</h3>
+          <div class="input-group">
+            <input
+              type="text"
+              id="site1-input"
+              placeholder="Enter hostname or URL (e.g., https://example.com)"
+            />
+            <button id="update-site1">Update</button>
+            <span id="clear-site1" class="clear-icon">×</span>
+          </div>
+          <p>
+            <strong>Status:</strong> <span id="site1-status">Loading...</span>
+            <span id="site1-timer" class="update-timer"></span>
+          </p>
+          <p>
+            <strong>Destination IPv4s:</strong>
+            <span id="site1-ipv4s">Loading...</span>
+          </p>
+          <p>
+            <strong>Destination IPv6s:</strong>
+            <span id="site1-ipv6s">Loading...</span>
+          </p>
+          <p>
+            <strong>Destination Owner:</strong>
+            <a id="site1-owner" href="#" target="_blank" class="link"
+              >Loading...</a
+            >
+          </p>
+          <p>
+            <strong>Latency:</strong>
+            <span id="site1-latency">Loading...</span> ms 🚀
+          </p>
+          <p>
+            <strong>CDN / Cloudflare:</strong>
+            <span id="site1-cdn">Loading...</span>
+          </p>
+        </div>
+
+        <div class="container" id="logs1-container">
+          <h3>
+            Logs for Site 1
+            <span id="clear-logs1-btn" class="clear-logs-btn">Clear Logs</span>
+          </h3>
+          <div id="logs1"></div>
+        </div>
+      </div>
+
+      <div class="site-column">
+        <div class="container" id="site2-container">
+          <h3>
+            Site 2
+            <span id="back-btn" class="mode-btn" style="float: right"
+              >Back</span
+            >
+          </h3>
+          <div class="input-group">
+            <input
+              type="text"
+              id="site2-input"
+              placeholder="Enter hostname or URL (e.g., https://example.com)"
+            />
+            <button id="update-site2">Update</button>
+            <span id="clear-site2" class="clear-icon">×</span>
+          </div>
+          <p>
+            <strong>Status:</strong> <span id="site2-status">Loading...</span>
+            <span id="site2-timer" class="update-timer"></span>
+          </p>
+          <p>
+            <strong>Destination IPv4s:</strong>
+            <span id="site2-ipv4s">Loading...</span>
+          </p>
+          <p>
+            <strong>Destination IPv6s:</strong>
+            <span id="site2-ipv6s">Loading...</span>
+          </p>
+          <p>
+            <strong>Destination Owner:</strong>
+            <a id="site2-owner" href="#" target="_blank" class="link"
+              >Loading...</a
+            >
+          </p>
+          <p>
+            <strong>Latency:</strong>
+            <span id="site2-latency">Loading...</span> ms 🚀
+          </p>
+          <p>
+            <strong>CDN / Cloudflare:</strong>
+            <span id="site2-cdn">Loading...</span>
+          </p>
+        </div>
+
+        <div class="container" id="logs2-container">
+          <h3>
+            Logs for Site 2
+            <span id="clear-logs2-btn" class="clear-logs-btn">Clear Logs</span>
+          </h3>
+          <div id="logs2"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
